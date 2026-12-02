@@ -1,0 +1,13 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <application>
+        <provider
+            android:name="com.godothub.update_all.UpdateFileProvider"
+            android:authorities="${applicationId}.update_all.files"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/update_all_paths" />
+        </provider>
+        <receiver android:name="com.godothub.update_all.InstallResultReceiver" android:exported="false" />
+    </application>
+</manifest>

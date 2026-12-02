@@ -1,0 +1,26 @@
+plugins {
+    id 'com.android.library'
+}
+
+group = 'com.godothub.update_all'
+version = '1.0.0'
+
+android {
+    namespace = 'com.godothub.update_all'
+    compileSdk = flutter.compileSdkVersion
+    defaultConfig {
+        minSdk = 21
+        testInstrumentationRunner = 'androidx.test.runner.AndroidJUnitRunner'
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.core:core:1.13.1'
+    implementation 'com.google.android.play:app-update:2.1.0'
+    androidTestImplementation 'androidx.test:runner:1.5.1'
+    androidTestImplementation 'junit:junit:4.13.2'
+}

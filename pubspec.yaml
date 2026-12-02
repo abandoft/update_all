@@ -1,0 +1,40 @@
+name: update_all
+description: Google Play in-app updates, verified installer downloads for Android, Windows and Linux, and iOS distribution links for Flutter apps.
+version: 1.0.0
+homepage: https://github.com/abandoft/update_all
+
+topics:
+  - in-app-update
+  - google-play
+  - ota
+
+platforms:
+  android:
+  ios:
+  linux:
+  windows:
+
+environment:
+  sdk: '>=3.9.2 <4.0.0'
+  flutter: '>=3.35.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  crypto: ^3.0.6
+  path_provider: ^2.1.5
+  url_launcher: ^6.3.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  path_provider_platform_interface: ^2.1.2
+  url_launcher_platform_interface: ^2.3.2
+
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: com.godothub.update_all
+        pluginClass: UpdateAllPlugin
