@@ -1,0 +1,7 @@
+# Flutter generates the example app's plugin registration.
+/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java
+
+# Android Studio build products
+/app/debug/
+/app/profile/
+/app/release/

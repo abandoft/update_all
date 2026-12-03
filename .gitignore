@@ -1,21 +1,32 @@
+# Dart and Flutter
 .dart_tool/
-.flutter-plugins*
-build/
+.pub/
+.pub-cache/
+.flutter-plugins
+.flutter-plugins-dependencies
 pubspec.lock
-pubspec_overrides.yaml
+build/
 coverage/
-doc/api/
+**/doc/api/
+
+# Local tools
 .DS_Store
 .idea/
 *.iml
 *.log
+
+# Android plugin and example
 .gradle/
 .kotlin/
+.cxx/
+.externalNativeBuild/
+**/android/captures/
+**/android/gradlew
+**/android/gradlew.bat
+**/android/gradle/wrapper/gradle-wrapper.jar
 local.properties
 key.properties
 *.keystore
 *.jks
-GeneratedPluginRegistrant.java
-gradle-wrapper.jar
-gradlew
-gradlew.bat
+*.p12
+*.pfx
