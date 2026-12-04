@@ -1,6 +1,6 @@
 name: update_all
 description: Google Play in-app updates, verified installer downloads for Android, Windows and Linux, and iOS distribution links for Flutter apps.
-version: 1.0.0
+version: 1.0.1
 homepage: https://github.com/abandoft/update_all
 
 topics:
@@ -22,15 +22,12 @@ dependencies:
   flutter:
     sdk: flutter
   crypto: ^3.0.6
-  path_provider: ^2.1.5
-  url_launcher: ^6.3.2
+  base_kit: ^1.0.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
-  path_provider_platform_interface: ^2.1.2
-  url_launcher_platform_interface: ^2.3.2
 
 flutter:
   plugin:

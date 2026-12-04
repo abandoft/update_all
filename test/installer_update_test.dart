@@ -5,29 +5,9 @@ import 'package:crypto/crypto.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 import 'package:update_all/update_all.dart';
-import 'package:url_launcher_platform_interface/url_launcher_platform_interface.dart';
 
 class _LocalNetwork extends HttpOverrides {}
-
-class _Cache extends PathProviderPlatform {
-  _Cache(this.directory);
-  final Directory directory;
-  @override
-  Future<String> getApplicationCachePath() async => directory.path;
-}
-
-class _Launcher extends UrlLauncherPlatform {
-  final urls = <Uri>[];
-  @override
-  Null get linkDelegate => null;
-  @override
-  Future<bool> launchUrl(String url, LaunchOptions options) async {
-    urls.add(Uri.parse(url));
-    return true;
-  }
-}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -624,15 +604,18 @@ void main() {
   test(
     'desktop packages and iOS distribution links reach the platform launcher',
     () async {
-      final oldCache = PathProviderPlatform.instance;
-      final oldLauncher = UrlLauncherPlatform.instance;
-      final launcher = _Launcher();
-      PathProviderPlatform.instance = _Cache(cache);
-      UrlLauncherPlatform.instance = launcher;
-      addTearDown(() {
-        PathProviderPlatform.instance = oldCache;
-        UrlLauncherPlatform.instance = oldLauncher;
+      const channel = MethodChannel('com.abandoft.base_kit');
+      final urls = <Uri>[];
+      messenger.setMockMethodCallHandler(channel, (call) async {
+        if (call.method == 'paths' && call.arguments['kind'] == 'cache') {
+          return [cache.path];
+        }
+        expect(call.method, 'launch');
+        expect(call.arguments['mode'], 'externalApplication');
+        urls.add(Uri.parse(call.arguments['url'] as String));
+        return true;
       });
+      addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
       server.listen((req) async {
         req.response.add(content);
         await req.response.close();
@@ -649,7 +632,7 @@ void main() {
           _LocalNetwork(),
         );
         expect(events.last.phase, UpdatePhase.handedOff);
-        expect(await File.fromUri(launcher.urls.last).readAsBytes(), content);
+        expect(await File.fromUri(urls.last).readAsBytes(), content);
       }
       debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
       const manifest =
@@ -658,7 +641,7 @@ void main() {
         (await Update.start(InstallerUpdate(Uri.parse(manifest))).single).phase,
         UpdatePhase.handedOff,
       );
-      expect(launcher.urls.last, Uri.parse(manifest));
+      expect(urls.last, Uri.parse(manifest));
       expect(calls, isEmpty);
     },
   );

@@ -1,10 +1,10 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:base_kit/base_kit.dart'
+    show LaunchMode, getApplicationCacheDirectory, launchUrl;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-import 'package:path_provider/path_provider.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import 'installer_download.dart';
 import 'installer_piece_map.dart';
